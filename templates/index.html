@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Hjem - Bilpolering{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <img src="{{ url_for('static', filename='bilder/Lamborghini Countach.jpg') }}" alt="Lamborghini Countach">
+    <div class="hero-text">
+        <h1>Profesjonell polering</h1>
+        <a href="{{ url_for('kontakt') }}" class="hero-button">Kontakt oss</a>
+    </div>
+</section>
+
+<!-- TEKST UNDER HERO -->
+<section class="hero-description">
+    <div class="container">
+        <h2>Vi tilbyr profesjonell bilpolering som får bilen din til å skinne</h2>
+    </div>
+</section>
+
+<!-- TO BOKSER -->
+<section class="info-boxes">
+    <div class="container">
+        <div class="box">
+            <h2>Tjenester vi tilbyr</h2>
+            <ul>
+                <li>Grundig polering og voksing</li>
+                <li>Rengjøring av felger og dekk</li>
+                <li>Beskyttende behandling av lakk</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h2>Hvorfor velge oss?</h2>
+            <p>Vi kombinerer erfaring, moderne teknikker og lidenskap for å gi bilen din den beste behandlingen.</p>
+        </div>
+    </div>
+</section>
+
+<!-- KONTAKT BOKS -->
+<section class="contact-preview">
+    <div class="container">
+        <h2>Kontakt oss direkte</h2>
+        <div class="contact-box">
+            {% include "kontakt_form.html" %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

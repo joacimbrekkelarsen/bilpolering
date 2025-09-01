@@ -1,0 +1,17 @@
+[
+    {
+        "navn": "hei",
+        "epost": "hei@mailcom",
+        "melding": "hei hei hei"
+    },
+    {
+        "navn": "fittefaen",
+        "epost": "ekskek@mail.com",
+        "melding": "test"
+    },
+    {
+        "navn": "Jochy bochy",
+        "epost": "jochybochy@mail.com",
+        "melding": "Hei! Mitt navn er Jochy Bochy."
+    }
+]

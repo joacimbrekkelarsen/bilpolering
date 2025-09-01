@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bilpolering{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <a href="{{ url_for('home') }}">Bilpolering AS</a>
+        </div>
+        <div id="menu-toggle" class="menu-toggle">&#9776;</div>
+        <nav id="navbar">
+            <a href="{{ url_for('home') }}">Hjem</a>
+            <a href="{{ url_for('om_oss') }}">Om oss</a>
+            <a href="{{ url_for('kontakt') }}">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+
+
+
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <ul class="flashes">
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+
+{% include "components/footer.html" %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const toggle = document.getElementById('menu-toggle');
+    const navbar = document.getElementById('navbar');
+    toggle.addEventListener('click', () => {
+        navbar.classList.toggle('active');
+    });
+});
+</script>
+
+</body>
+</html>
